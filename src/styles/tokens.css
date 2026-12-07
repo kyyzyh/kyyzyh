@@ -1,0 +1,178 @@
+/* ============================================================
+   设计令牌 —— 对齐 N++ 00031 实测规范
+   实测来源：E:\Npp00031\NexusMods++ 真实界面 CDP 提取
+   ============================================================ */
+
+:root {
+  /* 背景层次（实测 html bg = #0b0d12） */
+  --bg-root: #0b0d12;
+  --bg-deep: #070910;
+  --bg-surface: rgba(255, 255, 255, 0.045);
+  --bg-surface-2: rgba(255, 255, 255, 0.075);
+  --bg-surface-3: rgba(255, 255, 255, 0.1);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(69, 214, 160, 0.14);
+
+  /* 强调色（实测 #45d6a0 / #36f5ba / #39c980） */
+  --accent: #45d6a0;
+  --accent-bright: #36f5ba;
+  --accent-deep: #39c980;
+  --accent-soft: rgba(69, 214, 160, 0.14);
+  --accent-soft-2: rgba(69, 214, 160, 0.24);
+  --accent-line: rgba(69, 214, 160, 0.42);
+  --accent-glow: rgba(54, 245, 186, 0.35);
+  --on-accent: #04261a;
+
+  /* 文本（实测 0.87 / 0.74 / 0.6 / 0.5） */
+  --text-1: rgba(255, 255, 255, 0.94);
+  --text-2: rgba(255, 255, 255, 0.74);
+  --text-3: rgba(255, 255, 255, 0.55);
+  --text-4: rgba(255, 255, 255, 0.38);
+  --text-on-accent: #f4fff9;
+
+  /* 语义色 */
+  --danger: #f7a0a0;
+  --danger-bg: rgba(247, 160, 160, 0.14);
+  --warn: #f5b742;
+  --warn-bg: rgba(255, 159, 67, 0.16);
+  --info: #7ec8ff;
+
+  /* 描边 */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.13);
+  --line-3: rgba(255, 255, 255, 0.2);
+
+  /* 圆角（实测菜单 12px，卡片 16-18px） */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  /* 阴影 */
+  --sh-1: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --sh-2: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --sh-3: 0 18px 48px rgba(0, 0, 0, 0.46);
+  --sh-glow: 0 0 0 1px var(--accent-line), 0 8px 28px rgba(54, 245, 186, 0.18);
+
+  /* 尺寸（实测 sidebar 230px，菜单项 44px） */
+  --sidebar-w: 230px;
+  --sidebar-w-collapsed: 68px;
+  --topbar-h: 64px;
+  --menu-item-h: 44px;
+
+  /* 字体（实测 "MiSans VF", Inter, ...） */
+  --font: "MiSans VF", "MiSans", Inter, "SF Pro Display", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "微软雅黑", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* 过渡 */
+  --ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --dur: 220ms;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-1);
+  background: var(--bg-root);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+  background-clip: padding-box;
+}
+
+/* ---------- 通用原子类 ---------- */
+.mono { font-family: var(--font-mono); }
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.selectable { user-select: text; }

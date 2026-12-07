@@ -1,0 +1,417 @@
+/* ============================================================
+   通用组件样式 —— 对齐 N++ 00031
+   ============================================================ */
+
+/* ---------- 玻璃拟态面板 ---------- */
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.028) 55%,
+    rgba(255, 255, 255, 0.018) 100%
+  );
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.01em;
+}
+
+.panel-title .ico {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: none;
+}
+
+.panel-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--line);
+  transition: all var(--dur) var(--ease);
+  white-space: nowrap;
+  flex: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-surface-3);
+  border-color: var(--line-2);
+  color: var(--text-1);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent-deep) 100%);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(54, 245, 186, 0.22);
+}
+
+.btn.primary:hover:not(:disabled) {
+  box-shadow: 0 6px 22px rgba(54, 245, 186, 0.34);
+  filter: brightness(1.06);
+  color: var(--on-accent);
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.btn.danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: rgba(247, 160, 160, 0.24);
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: rgba(247, 160, 160, 0.22);
+  color: #ffc4c4;
+}
+
+.btn.sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: var(--r-sm);
+}
+
+.btn.xs {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--r-xs);
+}
+
+.btn.icon {
+  width: 36px;
+  padding: 0;
+}
+
+.btn.icon.sm {
+  width: 30px;
+}
+
+/* ---------- 输入框 ---------- */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  transition: all var(--dur) var(--ease);
+}
+
+.field:focus-within {
+  border-color: var(--accent-line);
+  background: rgba(0, 0, 0, 0.36);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-1);
+  user-select: text;
+}
+
+.field input::placeholder {
+  color: var(--text-4);
+}
+
+.field .ico {
+  color: var(--text-4);
+  flex: none;
+}
+
+.field.lg {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-lg);
+}
+
+textarea.field-input {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+  color: var(--text-1);
+  resize: vertical;
+  user-select: text;
+  line-height: 1.6;
+  transition: all var(--dur) var(--ease);
+}
+
+textarea.field-input:focus {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------- 分段控件 ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--r-md);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line);
+}
+
+.segmented button {
+  height: 28px;
+  padding: 0 13px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  transition: all var(--dur) var(--ease);
+  white-space: nowrap;
+}
+
+.segmented button:hover {
+  color: var(--text-2);
+}
+
+.segmented button.on {
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 徽章 / 标签 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--r-full);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--bg-surface-2);
+  color: var(--text-3);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  flex: none;
+}
+
+.badge.on {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  border-color: var(--accent-line);
+}
+
+.badge.off {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-4);
+}
+
+.badge.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: rgba(245, 183, 66, 0.28);
+}
+
+.badge.ws {
+  background: rgba(126, 200, 255, 0.14);
+  color: var(--info);
+  border-color: rgba(126, 200, 255, 0.28);
+}
+
+.badge.local {
+  background: rgba(69, 214, 160, 0.12);
+  color: var(--accent);
+  border-color: rgba(69, 214, 160, 0.24);
+}
+
+/* ---------- 开关 ---------- */
+.switch {
+  position: relative;
+  width: 42px;
+  height: 23px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--line);
+  transition: all var(--dur) var(--ease);
+  flex: none;
+  cursor: pointer;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--dur) var(--ease);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.switch.on {
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent-deep));
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(54, 245, 186, 0.28);
+}
+
+.switch.on::after {
+  transform: translateX(19px);
+}
+
+.switch:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- 空态 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.empty .empty-ico {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  color: var(--text-4);
+}
+
+.empty .empty-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.empty .empty-desc {
+  font-size: 12.5px;
+  color: var(--text-4);
+  max-width: 340px;
+  line-height: 1.7;
+}
+
+/* ---------- 分隔线 ---------- */
+.hr {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 16px 0;
+}
+
+/* ---------- 进度条 ---------- */
+.progress {
+  height: 5px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress > i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright));
+  transition: width 260ms var(--ease);
+}
+
+/* ---------- 加载骨架 ---------- */
+@keyframes shimmer {
+  0% { background-position: -420px 0; }
+  100% { background-position: 420px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.045) 100%
+  );
+  background-size: 420px 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ---------- 动画 ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-up {
+  animation: fadeUp 260ms var(--ease) both;
+}

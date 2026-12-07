@@ -1,0 +1,78 @@
+{
+  "name": "guigu-mod-manager",
+  "version": "2.0.0",
+  "description": "鬼谷八荒 Mod 管理器 · 本地管理 + Steam 创意工坊",
+  "author": "zyh18",
+  "private": true,
+  "type": "module",
+  "main": "out/main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "build": "vue-tsc --noEmit && electron-vite build && node scripts/copy-data.cjs",
+    "dist": "npm run build && electron-builder --win",
+    "typecheck": "vue-tsc --noEmit",
+    "check:core": "node scripts/check-core.cjs",
+    "check:steam": "node scripts/check-steam.cjs",
+    "check:workshop": "node scripts/check-workshop.cjs",
+    "check:queue": "node scripts/check-queue.cjs",
+    "check:inspect": "node scripts/check-inspect.cjs && node scripts/check-features.cjs",
+    "check:features": "node scripts/check-features.cjs",
+    "check:agent": "node scripts/check-agent.cjs",
+    "check:perf": "node scripts/check-perf.cjs",
+    "check:wsMeta": "node scripts/check-workshop-meta.cjs",
+    "check:scroll": "node scripts/check-scroll.cjs",
+    "check:savecodec": "node scripts/check-savecodec.cjs",
+    "check:mgmt": "node scripts/check-mgmt.cjs",
+    "e2e:agent": "node scripts/e2e-agent.cjs",
+    "check:all": "node scripts/check-core.cjs && node scripts/check-steam.cjs && node scripts/check-workshop.cjs && node scripts/check-queue.cjs && node scripts/check-inspect.cjs && node scripts/check-features.cjs && node scripts/check-agent.cjs && node scripts/check-perf.cjs && node scripts/check-workshop-meta.cjs && node scripts/check-savecodec.cjs && node scripts/check-mgmt.cjs",
+    "check:e2e": "node scripts/check-scroll.cjs && node scripts/e2e-agent.cjs"
+  },
+  "build": {
+    "appId": "com.zyh18.guigu.modmanager",
+    "productName": "鬼谷八荒Mod管理器",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/data",
+        "to": "data"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "鬼谷八荒Mod管理器"
+    }
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^2.3.0",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.21.5": true
+  }
+}
